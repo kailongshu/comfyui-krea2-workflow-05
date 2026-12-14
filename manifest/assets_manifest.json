@@ -1,0 +1,172 @@
+{
+  "repo": "kailongshu/comfyui-krea2-workflow-05",
+  "release_tag": "v1.0",
+  "assets": [
+    {
+      "filename": "krea2_auroraNostalgia_AURORAL-1.1.safetensors",
+      "subdir": "loras",
+      "size": 914160680,
+      "sha256": "3e25bacbdf7754dcdef750b16a79c76c1c095e7593c1decac9b0c8b8b5353238",
+      "versions": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "light_krea2_loraholic.safetensors",
+      "subdir": "loras",
+      "size": 14344792,
+      "sha256": "06b87c2c7d5a42edf76af64e646145a88efd611c262f41220fbbed9a96dc5e97",
+      "versions": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "Detailer_-_Krea2_project.safetensors",
+      "subdir": "loras",
+      "size": 114326424,
+      "sha256": "6faa4bfa59735a9445d2c10316cc4f4f4b901741e75e379a070ed74016f55a23",
+      "versions": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "si_(wooupp)_000001000.safetensors",
+      "subdir": "loras",
+      "size": 228587720,
+      "sha256": "1aefbe978371897d2faacd42cb781a3950547e44a2a7cf6d9af962a6b515c0a4",
+      "versions": [
+        "v1",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "V1.safetensors",
+      "subdir": "loras",
+      "size": 228588912,
+      "sha256": "630941989abab516aa455239e43ff762825c981e6347088bfefa0cced6a5ad4c",
+      "versions": [
+        "v1",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "wlop_c1-st4000.safetensors",
+      "subdir": "loras",
+      "size": 234680584,
+      "sha256": "71f7c294daab08857156fb8006992284cd521ebe4e51b411c5cc110dc10f8bb1",
+      "versions": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "Japanese-semi-realistic-anime-Krea2-v1.safetensors",
+      "subdir": "loras",
+      "size": 228615912,
+      "sha256": "181ab1f74f32c4068e2e68853b4ad9455c73f5c13f05b6ccbdb5c621561cca3b",
+      "versions": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "luminous-anime-film-comfy.safetensors",
+      "subdir": "loras",
+      "size": 234676792,
+      "sha256": "a393a77b6ec7600103cb99a0cad3d9786eaddb0353927db489f99524ce812137",
+      "versions": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "skindetails_krea2_loraholic.safetensors",
+      "subdir": "loras",
+      "size": 7203000,
+      "sha256": "9c8537c435fade7e2251c817d5d66512af0203a1496161a4d9e65af05874148b",
+      "versions": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "amber-dusk-anime-comfy.safetensors",
+      "subdir": "loras",
+      "size": 469287984,
+      "sha256": "5cbfba8452ac92ebca290cacc55895a090d6170eb995144dd3a6ad4206332f05",
+      "versions": [
+        "v4"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "krea2Darkrealism_v1_fp16_r32.safetensors",
+      "subdir": "loras",
+      "size": 230727840,
+      "sha256": "f82ccc4d0ec59b9cf9a49352ce5a39227818387d858848cb71f862c424f55f87",
+      "versions": [
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "luminous-nocturnal-bloom-comfy.safetensors",
+      "subdir": "loras",
+      "size": 469288008,
+      "sha256": "be77ceb28e1f958453084c1dd4c34d49002182d36ffdfd94abdd326ed477fa52",
+      "versions": [
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "Afterlight_v1.safetensors",
+      "subdir": "loras",
+      "size": 114324824,
+      "sha256": "41459be6c41d5e06ae244c3eaba5d7a37a1b6148fb496356d35e21ab3389633e",
+      "versions": [
+        "v5"
+      ],
+      "url": ""
+    },
+    {
+      "filename": "4x-UltraSharp.pth",
+      "subdir": "upscale_models",
+      "size": 66961958,
+      "sha256": "a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01",
+      "versions": [
+        "v5"
+      ],
+      "url": ""
+    }
+  ]
+}

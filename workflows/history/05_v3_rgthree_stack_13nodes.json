@@ -1,0 +1,853 @@
+{
+  "id": "04a4fef0-813d-4436-b982-04ffbc0be486",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 29,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [60, 140],
+      "size": [415.6236328125, 82],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [25]
+        }
+      ],
+      "title": "① 主模型 Krea 2 Turbo FP8 (NVFP4 未安装，用 FP8 替代)",
+      "widgets_values": ["krea2_turbo_fp8_scaled.safetensors", "default"],
+      "widgets_values_named": {
+        "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [60, 270],
+      "size": [360, 106],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [26]
+        }
+      ],
+      "title": "② 文本编码器 qwen3vl 4B FP8 (type=krea2)",
+      "widgets_values": ["qwen3vl_4b_fp8_scaled.safetensors", "krea2", "default"],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [60, 425],
+      "size": [360, 58],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [23]
+        }
+      ],
+      "title": "③ VAE qwen_image_vae",
+      "widgets_values": ["qwen_image_vae.safetensors"],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    {
+      "id": 6,
+      "type": "EmptyLatentImage",
+      "pos": [1300, 480],
+      "size": [320, 106],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "批量大小",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [19]
+        }
+      ],
+      "title": "⑥ 底图尺寸 1152x768 (3:2)",
+      "widgets_values": [1152, 768, 1],
+      "widgets_values_named": {
+        "width": 1152,
+        "height": 768,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [520, 140],
+      "size": [340, 300],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 25
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [27, 28],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [29],
+          "slot_index": 1
+        }
+      ],
+      "title": "Lora 堆栈 · 点 + 加行 (MODEL / CLIP 双强度)",
+      "properties": {
+        "Node name for S&R": "Power Lora Loader (rgthree)",
+        "Show Strengths": "Separate Model & Clip"
+      },
+      "widgets_values": [
+        {
+          "on": true,
+          "lora": "wlop_c1-st4000.safetensors",
+          "strength": 0.55,
+          "strengthTwo": 0.5
+        },
+        {
+          "on": true,
+          "lora": "Japanese-semi-realistic-anime-Krea2-v1.safetensors",
+          "strength": 0.35,
+          "strengthTwo": 0.35
+        },
+        {
+          "on": true,
+          "lora": "krea2_auroraNostalgia_AURORAL-1.1.safetensors",
+          "strength": 0.3,
+          "strengthTwo": 0.2
+        },
+        {
+          "on": true,
+          "lora": "luminous-anime-film-comfy.safetensors",
+          "strength": 0.25,
+          "strengthTwo": 0.1
+        },
+        {
+          "on": true,
+          "lora": "Detailer_-_Krea2_project.safetensors",
+          "strength": 0.6,
+          "strengthTwo": 0.0
+        },
+        {
+          "on": true,
+          "lora": "light_krea2_loraholic.safetensors",
+          "strength": 0.75,
+          "strengthTwo": 0.15
+        },
+        {
+          "on": true,
+          "lora": "skindetails_krea2_loraholic.safetensors",
+          "strength": 0.25,
+          "strengthTwo": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [870, 140],
+      "size": [380, 300],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [14, 15, 16]
+        }
+      ],
+      "title": "④ 正向提示词 (半厚涂 · 祈祷少女)",
+      "widgets_values": ["Dreamy luminous gothic fantasy cinematic art with heavy optical bloom, soft-focus lens diffusion, and radiant white-gold halation bleeding softly across delicate edges. A steep low-angle upward medium shot looks up at a towering, slender white-haired goddess gazing coldly down at the viewer with an aloof, indifferent expression. Her chin lifts slightly as half-lidded, glowing pale glacial-blue eyes look downward beneath wispy, brightly backlit silver-white hair and a fine gold diadem. Her smooth porcelain face stays softly illuminated, while delicate gold filigree and tiny clear beveled glass prisms sit inlaid along her collarbones and bare shoulders, catching shimmering specular glints. Wearing a slender off-shoulder draped ivory silk gown with champagne-gold waist trim and a single sculpted lion-head pauldron on one shoulder, she effortlessly holds a regal war sword in her right hand by its gold lion-head hilt and winged-lion crossguard, angling the glowing blade downward while her left arm rests in flowing silk. Massive, lush, densely layered snow-white feathered wings spread wide behind her, their bright feather edges blending softly into radiant backlit haze. Volumetric sunbeams, luminous atmospheric mist, and drifting glowing dust motes pour from blurred sunlit cathedral arches behind her, bathing the scene in overexposed highlight flare, dreamy soft-focus shimmer, and milky lifted shadows across an airy ivory and champagne-gold palette."],
+      "widgets_values_named": {
+        "text": "Dreamy luminous gothic fantasy cinematic art with heavy optical bloom, soft-focus lens diffusion, and radiant white-gold halation bleeding softly across delicate edges. A steep low-angle upward medium shot looks up at a towering, slender white-haired goddess gazing coldly down at the viewer with an aloof, indifferent expression. Her chin lifts slightly as half-lidded, glowing pale glacial-blue eyes look downward beneath wispy, brightly backlit silver-white hair and a fine gold diadem. Her smooth porcelain face stays softly illuminated, while delicate gold filigree and tiny clear beveled glass prisms sit inlaid along her collarbones and bare shoulders, catching shimmering specular glints. Wearing a slender off-shoulder draped ivory silk gown with champagne-gold waist trim and a single sculpted lion-head pauldron on one shoulder, she effortlessly holds a regal war sword in her right hand by its gold lion-head hilt and winged-lion crossguard, angling the glowing blade downward while her left arm rests in flowing silk. Massive, lush, densely layered snow-white feathered wings spread wide behind her, their bright feather edges blending softly into radiant backlit haze. Volumetric sunbeams, luminous atmospheric mist, and drifting glowing dust motes pour from blurred sunlit cathedral arches behind her, bathing the scene in overexposed highlight flare, dreamy soft-focus shimmer, and milky lifted shadows across an airy ivory and champagne-gold palette."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "ConditioningZeroOut",
+      "pos": [870, 480],
+      "size": [300, 46],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "inputs": [
+        {
+          "localized_name": "条件",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [17, 18]
+        }
+      ],
+      "title": "⑤ 负向清零 (适配 cfg=1.0)"
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [1300, 140],
+      "size": [322.8599609375, 262],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 27
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [20]
+        }
+      ],
+      "title": "⑦ 第一段采样 (8步 · CFG 1.0 · denoise 1.00)",
+      "widgets_values": [838382186149942, "randomize", 8, 1, "euler", "simple", 1],
+      "widgets_values_named": {
+        "seed": 838382186149942,
+        "control_after_generate": "randomize",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 8,
+      "type": "LatentUpscaleBy",
+      "pos": [1680, 140],
+      "size": [320, 110],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LatentUpscaleBy"
+      },
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "localized_name": "缩放算法",
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "缩放比例",
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [21]
+        }
+      ],
+      "title": "⑧ 潜空间放大 2.00x → 2304x1536",
+      "widgets_values": ["bislerp", 2],
+      "widgets_values_named": {
+        "upscale_method": "bislerp",
+        "scale_by": 2
+      }
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1680, 290],
+      "size": [320, 262],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [22]
+        }
+      ],
+      "title": "⑨ 第二段重绘 (8步 · denoise 0.45)",
+      "widgets_values": [43, "fixed", 8, 1, "euler", "simple", 0.45],
+      "widgets_values_named": {
+        "seed": 43,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.45
+      }
+    },
+    {
+      "id": 10,
+      "type": "VAEDecodeTiled",
+      "pos": [1680, 600],
+      "size": [320, 150],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        },
+        {
+          "localized_name": "分块尺寸",
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "重叠",
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间尺寸",
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "时间重叠",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [24]
+        }
+      ],
+      "title": "⑩ 分块解码 (tile 512 · 防爆显存)",
+      "widgets_values": [512, 64, 64, 8],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 64,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [2045, 151.99999999999997],
+      "size": [420, 400],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "图片",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "⑪ 保存 2K 成品 (2304x1536)",
+      "widgets_values": ["B_x2"],
+      "widgets_values_named": {
+        "filename_prefix": "B_x2"
+      }
+    },
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": [60, 545],
+      "size": [360, 260],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "B 2K 版说明",
+      "widgets_values": ["结构：① 主模型 + ② 编码器 → 【Lora 堆栈】 → ④ 正向 / ⑤ 负向清零 → ⑦ 第一段采样 (1152x768, 8步) → ⑧ 放大 2.00x → ⑨ 第二段重绘 (2304x1536, denoise 0.45) → ⑩ 分块解码 → ⑪ 保存。\n\n【自由加 LoRA】中间的 rgthree Power Lora Loader：点节点上的 + 加一行，下拉选 LoRA 文件，左侧方块开关该行，数字是强度。节点属性里已设为 Separate Model & Clip，所以每行有 MODEL 和 CLIP 两个强度（左边模型、右边 CLIP）。不再需要改 JSON 或加节点。\n\n【当前 7 行】1 wlop 0.55/0.50 主骨架 → 2 Japanese 0.35/0.35 保脸净肤 → 3 aurora 0.30/0.20 暗调史诗 → 4 luminous 0.25/0.10 提亮光雾 → 5 Detailer 0.60/0.00 雕花精密度 → 6 light 0.75/0.15 高光耀斑 → 7 skindetails 0.25/0.00 皮肤微质感。\n\n【已移出】V1（厚涂平替）易在亮光皮肤起色块；si_(wooupp) 想加画风韵味时再加一行 0.20/0.15，并把 wlop 降到 0.45。amber-dusk 只在暖金黄昏/烛火场景开（0.20/0.10），白发亮调别开；krea2_style_reference 属风格参考专用，日常别混开。\n\n要 16:9 的 2560x1440：把 ⑥ 改成 1280x720，⑧ 仍为 2.00。\n\n显存/斑驳告急：先把 ⑨ 的 denoise 降到 0.35，或关掉堆栈里权重高的行；总模型权重现为 3.05，偏高，出噪点优先降 Detailer 与 light。"],
+      "widgets_values_named": {
+        "text": "结构：① 主模型 + ② 编码器 → 7 个 LoRA 串联 → ④ 正向 / ⑤ 负向清零 → ⑦ 第一段采样 (1152x768, 8步) → ⑧ 放大 2.00x → ⑨ 第二段重绘 (2304x1536, denoise 0.45) → ⑩ 分块解码 → ⑪ 保存。\n\n【7 槽】1/7 wlop 0.55/0.50 主骨架 → 2/7 Japanese 0.35/0.35 保脸净肤 → 3/7 aurora 0.30/0.20 暗调史诗 → 4/7 luminous 0.25/0.10 提亮光雾 → 5/7 Detailer 0.60/0.00 雕花精密度 → 6/7 light 0.75/0.15 高光耀斑 → 7/7 skindetails 0.25/0.00 皮肤微质感。\n\n【已移出】V1（厚涂平替）与 si_(wooupp) 不再串联：V1 易在亮光皮肤上起色块，si 只在想加画风韵味时再加回当第 8 槽（建议 0.20/0.15，同时把 1/7 的 wlop 降到 0.45 保持平衡）。\n\n【未启用】amber-dusk 只在暖金黄昏/烛火场景开（0.20/0.10），画白发亮调别开；krea2_style_reference 属风格参考专用，日常串联不要混开。\n\n要 16:9 的 2560x1440：把 ⑥ 改成 1280x720，⑧ 仍为 2.00。\n\n显存/斑驳告急：先把 ⑨ 的 denoise 降到 0.35，或把 LoRA 列里权重高的按 Ctrl+B 旁路；总模型权重现为 3.05，偏高，出噪点就优先降 5/7 与 6/7。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [16, 4, 0, 5, 0, "CONDITIONING"],
+    [20, 7, 0, 8, 0, "LATENT"],
+    [22, 9, 0, 10, 0, "LATENT"],
+    [23, 3, 0, 10, 1, "VAE"],
+    [24, 10, 0, 11, 0, "IMAGE"],
+    [14, 4, 0, 7, 6, "CONDITIONING"],
+    [17, 5, 0, 7, 7, "CONDITIONING"],
+    [19, 6, 0, 7, 8, "LATENT"],
+    [15, 4, 0, 9, 6, "CONDITIONING"],
+    [18, 5, 0, 9, 7, "CONDITIONING"],
+    [21, 8, 0, 9, 8, "LATENT"],
+    [25, 1, 0, 12, 0, "MODEL"],
+    [26, 2, 0, 12, 1, "CLIP"],
+    [27, 12, 0, 7, 0, "MODEL"],
+    [28, 12, 0, 9, 0, "MODEL"],
+    [29, 12, 1, 4, 1, "CLIP"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. 模型",
+      "bounding": [35, 65, 410, 790],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2. Lora 堆栈（自由增删）",
+      "bounding": [505, 65, 355, 300],
+      "color": "#8A8",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3. 提示词",
+      "bounding": [855, 65, 410, 480],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4. 底图与第一段采样",
+      "bounding": [1285, 65, 365, 560],
+      "color": "#b58b2a",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5. 放大与第二段重绘",
+      "bounding": [1665, 65, 365, 720],
+      "color": "#7a5ea8",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6. 解码保存",
+      "bounding": [2045, 65, 455, 520],
+      "color": "#5ea87a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5730855330116816,
+      "offset": [-1162.8389216760143, 669.6181510766676]
+    }
+  },
+  "version": 0.4
+}
