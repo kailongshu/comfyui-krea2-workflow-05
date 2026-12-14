@@ -14,7 +14,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/krea2_auroraNostalgia_AURORAL-1.1.safetensors",
+      "release_asset_name": "krea2_auroraNostalgia_AURORAL-1.1.safetensors"
     },
     {
       "filename": "light_krea2_loraholic.safetensors",
@@ -28,7 +29,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/light_krea2_loraholic.safetensors",
+      "release_asset_name": "light_krea2_loraholic.safetensors"
     },
     {
       "filename": "Detailer_-_Krea2_project.safetensors",
@@ -42,7 +44,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/Detailer_-_Krea2_project.safetensors",
+      "release_asset_name": "Detailer_-_Krea2_project.safetensors"
     },
     {
       "filename": "si_(wooupp)_000001000.safetensors",
@@ -53,7 +56,8 @@
         "v1",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/si_.wooupp._000001000.safetensors",
+      "release_asset_name": "si_.wooupp._000001000.safetensors"
     },
     {
       "filename": "V1.safetensors",
@@ -64,7 +68,8 @@
         "v1",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/V1.safetensors",
+      "release_asset_name": "V1.safetensors"
     },
     {
       "filename": "wlop_c1-st4000.safetensors",
@@ -77,7 +82,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/wlop_c1-st4000.safetensors",
+      "release_asset_name": "wlop_c1-st4000.safetensors"
     },
     {
       "filename": "Japanese-semi-realistic-anime-Krea2-v1.safetensors",
@@ -90,7 +96,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/Japanese-semi-realistic-anime-Krea2-v1.safetensors",
+      "release_asset_name": "Japanese-semi-realistic-anime-Krea2-v1.safetensors"
     },
     {
       "filename": "luminous-anime-film-comfy.safetensors",
@@ -103,7 +110,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/luminous-anime-film-comfy.safetensors",
+      "release_asset_name": "luminous-anime-film-comfy.safetensors"
     },
     {
       "filename": "skindetails_krea2_loraholic.safetensors",
@@ -116,7 +124,8 @@
         "v4",
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/skindetails_krea2_loraholic.safetensors",
+      "release_asset_name": "skindetails_krea2_loraholic.safetensors"
     },
     {
       "filename": "amber-dusk-anime-comfy.safetensors",
@@ -126,7 +135,8 @@
       "versions": [
         "v4"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/amber-dusk-anime-comfy.safetensors",
+      "release_asset_name": "amber-dusk-anime-comfy.safetensors"
     },
     {
       "filename": "krea2Darkrealism_v1_fp16_r32.safetensors",
@@ -136,7 +146,8 @@
       "versions": [
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/krea2Darkrealism_v1_fp16_r32.safetensors",
+      "release_asset_name": "krea2Darkrealism_v1_fp16_r32.safetensors"
     },
     {
       "filename": "luminous-nocturnal-bloom-comfy.safetensors",
@@ -146,7 +157,8 @@
       "versions": [
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/luminous-nocturnal-bloom-comfy.safetensors",
+      "release_asset_name": "luminous-nocturnal-bloom-comfy.safetensors"
     },
     {
       "filename": "Afterlight_v1.safetensors",
@@ -156,7 +168,8 @@
       "versions": [
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/Afterlight_v1.safetensors",
+      "release_asset_name": "Afterlight_v1.safetensors"
     },
     {
       "filename": "4x-UltraSharp.pth",
@@ -166,7 +179,8 @@
       "versions": [
         "v5"
       ],
-      "url": ""
+      "url": "https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/download/v1.0/4x-UltraSharp.pth",
+      "release_asset_name": "4x-UltraSharp.pth"
     }
   ]
 }
